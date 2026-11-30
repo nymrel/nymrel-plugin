@@ -1,5 +1,5 @@
-fastmcp==4.2.3
-httpx==0.28.1
+fastmcp==4.2.6
+httpx==0.29.0
 jsonschema==4.26.0
 mcp==2.3.0
 pydantic==2.14.4
