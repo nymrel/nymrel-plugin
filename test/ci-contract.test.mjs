@@ -151,11 +151,12 @@ test("local package policy is fail closed", () => {
     "package.json must declare exactly one top-level engines object",
   );
   assert.equal(packageJson.engines.node, ">=22 <25");
-  assert.equal(
-    packageJson.devDependencies["@types/node"],
-    "24.19.2",
-    "@types/node must track a supported runtime major, not a newer one",
-  );
+  const nodeTypes = packageJson.devDependencies["@types/node"];
+  assert.match(nodeTypes, /^\d+\.\d+\.\d+$/u, "@types/node must use an exact stable version");
+  assert.equal(nodeTypes.split(".")[0], read(".node-version").trim().split(".")[0]);
+  const lock = JSON.parse(read("package-lock.json"));
+  assert.equal(lock.packages[""].devDependencies["@types/node"], nodeTypes);
+  assert.equal(lock.packages["node_modules/@types/node"].version, nodeTypes);
   assert.equal(packageJson.packageManager, "npm@11.19.1");
   assert.equal(packageJson.devEngines.packageManager.onFail, "error");
   assert.deepEqual(packageJson.allowScripts, { "esbuild@0.28.2": true });
