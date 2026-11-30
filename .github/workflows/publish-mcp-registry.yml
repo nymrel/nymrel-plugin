@@ -76,7 +76,7 @@ jobs:
           test -z "$(git status --porcelain -- server.json scripts/registry-release.py test/release/test_registry_release.py .github/workflows/publish-mcp-registry.yml)"
           python3 scripts/registry-release.py source server.json
       - name: Install cosign for publisher verification
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # pinned cosign installer
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # pinned cosign installer
         with:
           cosign-release: v3.0.5
       - name: Download and verify official MCP publisher v1.8.6
