@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 
@@ -166,24 +170,9 @@ test("local package policy is fail closed", () => {
   assert.match(npmrc, /^strict-peer-deps=true$/mu);
 });
 
-test("Python runtime and test dependencies are explicit", () => {
-  const runtime = read("hosted-mcp/requirements.txt");
-  const tests = read("hosted-mcp/requirements-test.txt");
-  const pyproject = read("hosted-mcp/pyproject.toml");
-  assert.equal(
-    runtime.trim().replace(/\r/gu, ""),
-    "fastmcp==4.2.3\nhttpx==0.28.1\njsonschema==4.26.0\nmcp==2.3.0\npydantic==2.14.4\nrequests==2.34.2\nstarlette==1.10.0",
-  );
-  for (const dependency of [
-    "pytest==9.2.0",
-    "httpx==0.28.1",
-    "pip-audit==2.10.1",
-    "PyJWT[crypto]==2.15.1",
-    "ruff==0.17.6",
-  ]) {
-    assert(tests.includes(dependency));
-  }
-  assert(pyproject.includes('requires-python = ">=3.13,<3.14"'));
+test("Python runtime and test dependency pins satisfy the shared contract", () => {
+  const result = spawnSync("python", ["scripts/verify-python-pins.py"], { cwd: new URL("..", import.meta.url), encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
 });
 
 const RUNTIME_DISTRIBUTIONS = {
@@ -218,13 +207,30 @@ test("every direct third-party runtime import is declared", () => {
   assert.deepEqual([...imported].sort(), [...declared].sort());
 });
 
-test("runtime requirements and pyproject declarations agree", () => {
-  const pyproject = read("hosted-mcp/pyproject.toml");
-  const declared = [...declaredRuntimeDistributions()].sort();
-  const dependencies = [
-    ...pyproject.matchAll(/^\s+"([a-zA-Z0-9_.-]+)==[^"]+",$/gmu),
-  ].map((match) => match[1].toLowerCase());
-  assert.deepEqual([...new Set(dependencies)].sort(), declared);
+test("the Python pin contract rejects mismatches, duplicates, and prereleases", () => {
+  const root = mkdtempSync(join(tmpdir(), "nymrel-pin-contract-"));
+  try {
+    const hosted = join(root, "hosted-mcp");
+    mkdirSync(hosted);
+    for (const name of ["requirements.txt", "requirements-test.txt", "pyproject.toml"]) {
+      writeFileSync(join(hosted, name), read(`hosted-mcp/${name}`));
+    }
+    const helper = fileURLToPath(new URL("../scripts/verify-python-pins.py", import.meta.url));
+    const requirements = read("hosted-mcp/requirements.txt");
+    const httpx = requirements.match(/^httpx==([0-9]+(?:\.[0-9]+)+)$/mu);
+    assert(httpx);
+    for (const invalid of [
+      requirements.replace(httpx[0], "httpx==0.0.0"),
+      requirements.trimEnd() + `\n${httpx[0]}\n`,
+      requirements.replace(httpx[0], `${httpx[0]}rc1`),
+    ]) {
+      writeFileSync(join(hosted, "requirements.txt"), invalid);
+      const result = spawnSync("python", [helper, root], { encoding: "utf8" });
+      assert.notEqual(result.status, 0, "invalid dependency input must fail");
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("the hosted function bundle excludes development-only files", () => {

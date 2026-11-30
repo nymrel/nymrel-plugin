@@ -46,6 +46,11 @@ jobs:
           # npm version is installed, which strict devEngines must reject.
           package-manager-cache: false
 
+      - name: Use Python for the dependency contract
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
       - name: Confirm the npm toolchain
         run: corepack npm@11.19.1 --version
 
