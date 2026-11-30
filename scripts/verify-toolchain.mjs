@@ -34,7 +34,7 @@ assert.deepEqual(runtimeRequirements, [
   "httpx==0.28.1",
   "jsonschema==4.26.0",
   "mcp==2.3.0",
-  "pydantic==2.14.3",
+  "pydantic==2.14.4",
   "requests==2.34.2",
   "starlette==1.10.0",
 ]);
@@ -46,7 +46,7 @@ for (const marker of [
   '"httpx==0.28.1"',
   '"jsonschema==4.26.0"',
   '"mcp==2.3.0"',
-  '"pydantic==2.14.3"',
+  '"pydantic==2.14.4"',
   '"requests==2.34.2"',
   '"starlette==1.10.0"',
   'target-version = "py313"',
