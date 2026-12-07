@@ -1,4 +1,4 @@
-fastmcp==4.2.6
+fastmcp==4.2.7
 httpx==0.29.0
 jsonschema==4.26.0
 mcp==2.3.0
