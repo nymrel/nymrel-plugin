@@ -16,7 +16,7 @@ const dependabot = read(".github/dependabot.yml");
 const vercel = JSON.parse(read("hosted-mcp/vercel.json"));
 
 const checkoutSha = "3d3c42e5aac5ba805825da76410c181273ba90b1";
-const setupNodeSha = "949feb2413d6458794dcd2491c4babbbce0c15c1";
+const setupNodeSha = "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce";
 const setupPythonSha = "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0";
 const codeqlSha = "915412ff23e8b7659517e607487dbeae018f2934";
 
