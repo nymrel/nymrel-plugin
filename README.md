@@ -1,5 +1,29 @@
 # Nymrel universal plugin
 
+## Connect to Nymrel for free
+
+Add `https://mcp.nymrel.com/mcp` as a **Streamable HTTP** server in a compatible MCP client. Save the connection and refresh the tool list. No local package or API key is required for the four public tools.
+
+- **Public** — audit one public webpage, explore domain names, check golf club carry gaps or evaluate the opening of a short video transcript.
+- **Nymrel Remote** — seven additional read-only tools require OAuth and a paired device. They list devices and directories, inspect file metadata, read files, search filenames and content, and retrieve read results. Discovering a tool does not grant access to files.
+
+For clients supporting the repository’s [Claude Code project configuration](.mcp.json), merge the `nymrel` entry into your existing `mcpServers` map. Other clients may use a URL field or a different configuration format.
+
+```json
+{
+  "mcpServers": {
+    "nymrel": {
+      "type": "http",
+      "url": "https://mcp.nymrel.com/mcp"
+    }
+  }
+}
+```
+
+To check the connection, ask your assistant to call `nymrel_golf_bag_gap` with 7, 8 and 9 iron carries of 155, 140 and 130 yards. Check the tool result for an average gap of 12.5 yards.
+
+On December 11, 2026, direct MCP discovery returned 11 tools and no resources or prompts. All four public calls succeeded. This check did not exercise private OAuth, verify every client or establish directory publication. The [registry entry](server.json) identifies this hosted service as `io.github.nymrel/nymrel`. The separate [MCP Hub](https://github.com/nymrel/nymrel-mcp-hub) runs locally over stdio.
+
 ## Start with one workflow
 
 - **Try a supplied setup problem offline:** [MCP Preflight](resources/oss-discovery/mcp-preflight/README.md) turns a synthetic configuration and log into a readable report and structured JSON. Python 3.10+ is the only requirement. It connects to no service and needs no account or credentials.
@@ -64,7 +88,7 @@ results into conversation context. It uses the existing APIs and makes no
 data-tool call on launch. `NYMREL_TOOLS_UI_ENABLED` is independently disabled
 by default pending host acceptance. See [the extension record](docs/plugin-extensions-2026-09-30.md).
 
-## Product boundary
+## Website audit scope
 
 - Audits one public HTTP(S) page plus conventional discovery files on the same origin.
 - Performs read-only technical checks. It does not log in, crawl private pages, change the target site, or claim legal/compliance certification.
@@ -91,7 +115,7 @@ The HTTP MCP endpoint is `http://127.0.0.1:8787/mcp`. A standalone widget previe
 
 For stdio-only development hosts, build first and launch `node dist/server.js --stdio` directly. The packaged `.mcp.json` intentionally points at the live HTTPS endpoint.
 
-## Production tools
+## Public production tools
 
 - `nymrel_audit_website`
 - `nymrel_find_domain`
@@ -112,7 +136,7 @@ feature remains disabled until a Nymrel-owned AuthKit tenant, tester subjects,
 dedicated storage, and production canaries satisfy the release gate. See
 `hosted-mcp/README.md` for the activation boundary.
 
-The deployable source for `https://mcp.nymrel.com/mcp` lives in `hosted-mcp/`. The broader vendored API contracts stay private to that deployment package; `hosted-mcp/api/index.py` explicitly publishes only the four production-ready tools.
+The deployable source for `https://mcp.nymrel.com/mcp` lives in `hosted-mcp/`. The deployed catalog includes the four public tools above and seven OAuth-protected Remote reads. Other vendored API contracts do not imply public availability.
 
 ## Validation levels
 
@@ -123,7 +147,7 @@ The deployable source for `https://mcp.nymrel.com/mcp` lives in `hosted-mcp/`. T
   Ruff, packaging, OAuth, review-case, and dependency-audit gates on Linux and
   Windows.
 - Live public fetch: `npm run test:live` audits `https://example.com`; use only when outbound network proof is wanted.
-- Host: connect the deployed HTTPS `/mcp` endpoint in ChatGPT Developer Mode, invoke `@Nymrel`, and run the prompts in `evals/review-cases.json` (six positive, four negative, one per published tool).
+- Host: connect the deployed HTTPS `/mcp` endpoint in ChatGPT Developer Mode, invoke `@Nymrel`, and run the prompts in `evals/review-cases.json` (six positive, four negative, one negative per public tool).
 
 ## Publication boundary
 
