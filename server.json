@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nymrel/nymrel",
   "title": "Nymrel",
-  "description": "Four public utilities plus seven OAuth-protected Remote read tools for paired Nymrel devices.",
-  "version": "1.4.0",
-  "websiteUrl": "https://nymrel.com",
+  "description": "Audit websites, find domains, check golf club gaps and score video hooks. File reads need OAuth.",
+  "version": "1.4.1",
+  "websiteUrl": "https://nymrel.com/mcp",
   "repository": {
     "url": "https://github.com/nymrel/nymrel-plugin",
     "source": "github",
@@ -15,6 +15,15 @@
     {
       "type": "streamable-http",
       "url": "https://mcp.nymrel.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://nymrel.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
     }
   ]
 }
