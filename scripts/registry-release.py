@@ -14,8 +14,8 @@ from typing import Any
 
 
 SERVER_NAME = "io.github.nymrel/nymrel"
-SERVER_VERSION = "1.4.0"
-SERVER_SHA256 = "f4115c767aa5ee0fb6eecbc428c4d9166538dca2a03ac9ad42e10409de7ebf6c"
+SERVER_VERSION = "1.4.1"
+SERVER_SHA256 = "19cffc356f1a2f86807f2cadb11712b048df00e3d59d64ce113da2fdf361ec1f"
 SERVER_URL = "https://mcp.nymrel.com/mcp"
 REPOSITORY = "nymrel/nymrel-plugin"
 
@@ -67,11 +67,10 @@ def verify_listing(payload: Any) -> tuple[str, str, str]:
     name, version = record.get("name"), record.get("version")
     if (name, version) != (SERVER_NAME, SERVER_VERSION):
         raise ValueError("Registry readback does not match the approved name and version")
-    remotes = record.get("remotes")
-    if not isinstance(remotes, list) or not any(
-        isinstance(remote, dict) and remote.get("url") == SERVER_URL for remote in remotes
-    ):
-        raise ValueError("Registry readback endpoint differs from the approved hosted endpoint")
+    approved = verify_source(Path(__file__).resolve().parents[1] / "server.json")
+    for key in ("title", "description", "websiteUrl", "icons", "remotes"):
+        if record.get(key) != approved[key]:
+            raise ValueError(f"Registry readback differs from the reviewed {key}")
     return name, version, SERVER_URL
 
 
