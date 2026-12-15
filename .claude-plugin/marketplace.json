@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "nymrel",
-  "description": "Nymrel production tools for Claude Code and Cowork.",
+  "description": "Nymrel tools for website audits, domain research, golf and video creators.",
   "owner": {
     "name": "Nymrel"
   },
@@ -9,18 +9,19 @@
     {
       "name": "nymrel",
       "source": ".",
-      "description": "Use Nymrel's four production-ready hosted MCP tools from Claude.",
-      "version": "1.2.0",
+      "description": "Audit a website, explore domain names, check golf club yardage gaps or score a short video hook. Remote file reads require OAuth and a paired device.",
+      "version": "1.4.1",
       "author": {
         "name": "Nymrel",
         "url": "https://nymrel.com"
       },
       "category": "productivity",
-      "homepage": "https://nymrel.com/scan",
+      "homepage": "https://nymrel.com/mcp",
       "keywords": [
         "nymrel",
         "mcp",
         "website-audit",
+        "seo",
         "domains",
         "golf",
         "social-video"

@@ -1,17 +1,20 @@
 {
   "name": "nymrel",
-  "version": "1.4.0",
-  "description": "Use Nymrel's four production-ready hosted MCP tools from Claude.",
+  "version": "1.4.1",
+  "description": "Audit a website, explore domain names, check golf club yardage gaps or score a short video hook. Remote file reads require OAuth and a paired device.",
   "author": {
     "name": "Nymrel",
     "url": "https://nymrel.com"
   },
-  "homepage": "https://nymrel.com/scan",
+  "homepage": "https://nymrel.com/mcp",
   "keywords": [
     "nymrel",
     "mcp",
     "website-audit",
-    "discoverability"
+    "seo",
+    "domains",
+    "golf",
+    "social-video"
   ],
   "mcpServers": "./.mcp.json"
 }

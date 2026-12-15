@@ -79,21 +79,44 @@ class RegistryReleaseTests(unittest.TestCase):
                 verify_source(path)
 
     def test_registry_readback_requires_exact_listing_and_endpoint(self):
-        record = {
-            "name": SERVER_NAME,
-            "version": SERVER_VERSION,
-            "remotes": [{"url": SERVER_URL}],
-        }
+        record = verify_source(Path(__file__).parents[2] / "server.json")
+        self.assertEqual(verify_listing(record), (SERVER_NAME, SERVER_VERSION, SERVER_URL))
         self.assertEqual(verify_listing({"server": record}), (SERVER_NAME, SERVER_VERSION, SERVER_URL))
         for changed in (
             {**record, "name": "io.github.other/server"},
-            {**record, "version": "1.4.1"},
+            {**record, "version": "1.4.0"},
+            {**record, "description": "Four public utilities"},
+            {**record, "title": "Different server"},
+            {**record, "websiteUrl": "https://example.test"},
+            {**record, "icons": []},
+            {**record, "remotes": [*record["remotes"], {"url": "https://example.test/mcp"}]},
+            {**record, "remotes": [{"url": SERVER_URL, "type": "sse"}]},
             {**record, "remotes": [{"url": "https://example.test/mcp"}]},
             {"name": SERVER_NAME, "version": SERVER_VERSION, "remotes": []},
         ):
             with self.subTest(changed=changed):
                 with self.assertRaises(ValueError):
                     verify_listing(changed)
+
+    def test_registry_copy_and_claude_marketplace_agree(self):
+        root = Path(__file__).parents[2]
+        record = verify_source(root / "server.json")
+        manifest = json.loads((root / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        market = json.loads((root / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+        listing, = [item for item in market["plugins"] if item["name"] == manifest["name"]]
+        for key in ("name", "version", "homepage", "description", "keywords"):
+            self.assertEqual(listing[key], manifest[key], key)
+        self.assertEqual(listing["homepage"], record["websiteUrl"])
+        self.assertLessEqual(len(record["description"]), 100)
+        for copy in (record["description"], listing["description"]):
+            for term in ("website", "domain", "golf", "video", "oauth"):
+                self.assertIn(term, copy.lower())
+
+    def test_receipt_uses_target_version(self):
+        root = Path(__file__).parents[2]
+        workflow = (root / ".github/workflows/publish-mcp-registry.yml").read_text(encoding="utf-8")
+        self.assertIn(f"/versions/{SERVER_VERSION}'", workflow)
+        self.assertIn(f"nymrel-mcp-registry-{SERVER_VERSION}-", workflow)
 
 
 if __name__ == "__main__":
