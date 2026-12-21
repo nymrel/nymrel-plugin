@@ -10,7 +10,7 @@ dependencies = [
   "mcp==2.3.0",
   "pydantic==2.14.4",
   "requests==2.34.2",
-  "starlette==1.10.0",
+  "starlette==1.11.1",
 ]
 
 [tool.ruff]
