@@ -170,6 +170,19 @@ test("local package policy is fail closed", () => {
   assert.match(npmrc, /^strict-peer-deps=true$/mu);
 });
 
+test("parser dependencies handle malformed HTML and deeply nested or escaped selectors", async () => {
+  const { parse: parseHtml, parseFragment } = await import("parse5");
+  const { parse, stringify } = await import("css-what");
+
+  assert.doesNotThrow(() => parseHtml("\uDC00\uDC00"));
+  assert.doesNotThrow(() => parseFragment("\uDC00\uDC00"));
+
+  const deepSelector = ":not(".repeat(6000) + "a" + ")".repeat(6000);
+  assert.equal(stringify(parse(deepSelector)), deepSelector);
+  const escapedSelector = ".scope\\{\\} body";
+  assert.equal(stringify(parse(escapedSelector)), escapedSelector);
+});
+
 test("Python runtime and test dependency pins satisfy the shared contract", () => {
   const result = spawnSync("python", ["scripts/verify-python-pins.py"], { cwd: new URL("..", import.meta.url), encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
