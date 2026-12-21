@@ -18,7 +18,7 @@ const vercel = JSON.parse(read("hosted-mcp/vercel.json"));
 const checkoutSha = "3d3c42e5aac5ba805825da76410c181273ba90b1";
 const setupNodeSha = "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce";
 const setupPythonSha = "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0";
-const codeqlSha = "819595899d1cfe1cc8699600736abce75d59edb3";
+const codeqlSha = "536ab0cf61cdc964bbc218ac93b5274e7c297b2c";
 
 function assertedActionPins(workflow) {
   const uses = [...workflow.matchAll(/^\s*-?\s*uses:\s*([^\s#]+)/gmu)].map((match) => match[1]);
