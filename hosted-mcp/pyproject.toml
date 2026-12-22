@@ -4,13 +4,13 @@ version = "1.2.0"
 description = "Nymrel's public MCP service and activation-held private handoff adapter."
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "fastmcp==4.2.7",
+  "fastmcp==4.2.10",
   "httpx==0.29.0",
   "jsonschema==4.26.0",
   "mcp==2.3.0",
   "pydantic==2.14.4",
   "requests==2.34.2",
-  "starlette==1.10.0",
+  "starlette==1.11.1",
 ]
 
 [tool.ruff]
